@@ -1,0 +1,723 @@
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>HRMS – All-in-One</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root{--sidebar: #0f172a}
+        html,body{font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji","Segoe UI Emoji";}
+        .chip{border-radius:9999px;padding:.125rem .5rem;font-size:.75rem}
+        .status-approved{background:#dcfce7;color:#166534}
+        .status-pending{background:#fff7ed;color:#9a3412}
+        .status-rejected{background:#fee2e2;color:#991b1b}
+        .pill{border-radius:9999px;padding:.25rem .5rem;font-size:.75rem}
+        .util-high{background:#dcfce7;color:#166534}
+        .util-mid{background:#fef9c3;color:#854d0e}
+        .util-low{background:#fee2e2;color:#991b1b}
+        .nav-active{background-color: rgba(255,255,255,.08);}
+        .scroll-smooth{scroll-behavior:smooth}
+    </style>
+    </head>
+    <body class="bg-slate-50 text-slate-800 scroll-smooth">
+    <!-- Layout -->
+    <div class="min-h-screen grid grid-cols-1 lg:grid-cols-[260px_1fr]">
+        <!-- Sidebar -->
+        <aside class="bg-[var(--sidebar)] text-white">
+        <div class="px-5 py-5 border-b border-white/10 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-2xl bg-white/10 grid place-content-center font-extrabold">HR</div>
+            <div>
+            <div class="text-lg font-bold">HRMS Suite</div>
+            <div class="text-xs text-white/70">Company Internal</div>
+            </div>
+        </div>
+        <nav id="sidebarNav" class="px-2 py-4 space-y-1 text-sm">
+            <button data-target="dashboard" class="w-full text-left px-3 py-3 rounded-lg hover:bg-white/10 nav-active">🏠 Dashboard</button>
+            <button data-target="employees" class="w-full text-left px-3 py-3 rounded-lg hover:bg-white/10">👤 Employees</button>
+            <button data-target="attendance" class="w-full text-left px-3 py-3 rounded-lg hover:bg-white/10">🕒 Attendance</button>
+            <button data-target="timesheet" class="w-full text-left px-3 py-3 rounded-lg hover:bg-white/10">📑 Timesheet</button>
+            <button data-target="leave" class="w-full text-left px-3 py-3 rounded-lg hover:bg-white/10">🌴 Leave</button>
+            <button data-target="payroll" class="w-full text-left px-3 py-3 rounded-lg hover:bg-white/10">💸 Payroll</button>
+            <button data-target="projects" class="w-full text-left px-3 py-3 rounded-lg hover:bg-white/10">🧩 Projects</button>
+            <button data-target="reports" class="w-full text-left px-3 py-3 rounded-lg hover:bg-white/10">📈 Reports</button>
+            <button data-target="settings" class="w-full text-left px-3 py-3 rounded-lg hover:bg-white/10">⚙️ Settings</button>
+        </nav>
+        <div class="px-4 py-4 text-xs text-white/60 border-t border-white/10">
+            v1.0 • Dummy data for demo
+        </div>
+        </aside>
+
+        <!-- Main -->
+        <main class="p-4 md:p-6 lg:p-8 space-y-8">
+        <!-- Topbar -->
+        <header class="flex items-center justify-between bg-white rounded-2xl shadow-sm p-4">
+            <div class="flex items-center gap-3">
+            <input id="globalSearch" placeholder="Search employees, projects, leaves…" class="w-64 max-w-[50vw] px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-slate-300" />
+            </div>
+            <div class="flex items-center gap-3">
+            <button class="relative px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-50">🔔
+                <span class="absolute -top-1 -right-1 text-[10px] bg-rose-500 text-white px-1.5 py-0.5 rounded-full">3</span>
+            </button>
+            <div class="flex items-center gap-2">
+                <img class="w-9 h-9 rounded-full" src="https://ui-avatars.com/api/?name=HR+Admin&background=0ea5e9&color=fff" alt="">
+                <div class="text-sm leading-tight">
+                <div class="font-semibold">HR Admin</div>
+                <div class="text-slate-500">admin@company.com</div>
+                </div>
+            </div>
+            </div>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="space-y-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 xl:grid-cols-6 gap-4">
+            <div class="bg-white rounded-2xl p-4 shadow-sm">
+                <div class="text-xs text-slate-500">Headcount</div>
+                <div class="text-2xl font-extrabold mt-1">120</div>
+                <div class="text-xs text-emerald-600 mt-1">+4 this month</div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 shadow-sm">
+                <div class="text-xs text-slate-500">Active Projects</div>
+                <div class="text-2xl font-extrabold mt-1">18</div>
+                <div class="text-xs text-sky-600 mt-1">5 hiring</div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 shadow-sm">
+                <div class="text-xs text-slate-500">Avg Utilization</div>
+                <div class="text-2xl font-extrabold mt-1">73%</div>
+                <div class="text-xs text-amber-600 mt-1">target: 75%</div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 shadow-sm">
+                <div class="text-xs text-slate-500">Attendance (today)</div>
+                <div class="text-2xl font-extrabold mt-1">94%</div>
+                <div class="text-xs text-emerald-600 mt-1">on track</div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 shadow-sm">
+                <div class="text-xs text-slate-500">Pending Leaves</div>
+                <div class="text-2xl font-extrabold mt-1">7</div>
+                <div class="text-xs text-amber-600 mt-1">to review</div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 shadow-sm">
+                <div class="text-xs text-slate-500">Attrition (YTD)</div>
+                <div class="text-2xl font-extrabold mt-1">6%</div>
+                <div class="text-xs text-emerald-600 mt-1">healthy</div>
+            </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="bg-white rounded-2xl p-4 shadow-sm">
+                <div class="text-sm font-semibold mb-2">Utilization Trend</div>
+                <canvas id="chartUtilTrend"></canvas>
+            </div>
+            <div class="bg-white rounded-2xl p-4 shadow-sm">
+                <div class="text-sm font-semibold mb-2">Headcount by Department</div>
+                <canvas id="chartDept"></canvas>
+            </div>
+            <div class="bg-white rounded-2xl p-4 shadow-sm">
+                <div class="text-sm font-semibold mb-2">Leave Breakdown</div>
+                <canvas id="chartLeave"></canvas>
+            </div>
+            </div>
+        </section>
+
+        <!-- EMPLOYEES -->
+        <section id="employees" class="space-y-4 hidden">
+            <div class="flex items-center justify-between">
+            <h2 class="text-xl font-bold">Employees</h2>
+            <div class="flex items-center gap-2">
+                <input id="empSearch" placeholder="Search name/role/department…" class="px-3 py-2 rounded-xl border border-slate-200 w-64 max-w-[60vw]"/>
+                <button id="addEmpBtn" class="px-4 py-2 rounded-xl bg-slate-900 text-white">+ Add</button>
+            </div>
+            </div>
+            <div class="bg-white rounded-2xl shadow-sm overflow-x-auto">
+            <table class="w-full text-sm">
+                <thead class="bg-slate-100">
+                <tr>
+                    <th class="text-left px-3 py-2">Name</th>
+                    <th class="text-left px-3 py-2">Role</th>
+                    <th class="text-left px-3 py-2">Department</th>
+                    <th class="text-left px-3 py-2">Email</th>
+                    <th class="text-left px-3 py-2">Status</th>
+                    <th class="text-left px-3 py-2">Actions</th>
+                </tr>
+                </thead>
+                <tbody id="empBody"></tbody>
+            </table>
+            </div>
+        </section>
+
+        <!-- ATTENDANCE -->
+        <section id="attendance" class="space-y-4 hidden">
+            <h2 class="text-xl font-bold">Attendance (This Week)</h2>
+            <div class="bg-white rounded-2xl shadow-sm overflow-x-auto">
+            <table class="w-full text-sm">
+                <thead class="bg-slate-100">
+                <tr>
+                    <th class="px-3 py-2 text-left">Employee</th>
+                    <th class="px-3 py-2">Mon</th><th class="px-3 py-2">Tue</th><th class="px-3 py-2">Wed</th><th class="px-3 py-2">Thu</th><th class="px-3 py-2">Fri</th>
+                    <th class="px-3 py-2">Total Hrs</th>
+                </tr>
+                </thead>
+                <tbody id="attBody"></tbody>
+            </table>
+            </div>
+        </section>
+
+        <!-- TIMESHEET -->
+        <section id="timesheet" class="space-y-6 hidden">
+            <div class="flex items-center justify-between">
+            <h2 class="text-xl font-bold">Timesheet – Weekly (Multi-Project)</h2>
+            <div class="flex gap-2">
+                <select id="tsWeek" class="px-3 py-2 rounded-xl border border-slate-200">
+                <option>Week 1</option><option>Week 2</option><option>Week 3</option><option>Week 4</option>
+                </select>
+                <select id="tsPerson" class="px-3 py-2 rounded-xl border border-slate-200">
+                <option value="all">All Employees</option>
+                </select>
+            </div>
+            </div>
+
+            <!-- Legend -->
+            <div class="flex items-center gap-2 text-xs">
+            <span class="pill util-low"> &lt; 30% </span>
+            <span class="pill util-mid"> 30–50% </span>
+            <span class="pill util-high"> &gt; 50% </span>
+            </div>
+
+            <!-- Grid -->
+            <div class="bg-white rounded-2xl shadow-sm overflow-x-auto">
+            <table class="w-full text-sm">
+                <thead class="bg-slate-100">
+                <tr>
+                    <th class="text-left px-3 py-2">Employee</th>
+                    <th class="text-left px-3 py-2">Project</th>
+                    <th class="px-3 py-2">Mon</th><th class="px-3 py-2">Tue</th><th class="px-3 py-2">Wed</th><th class="px-3 py-2">Thu</th><th class="px-3 py-2">Fri</th>
+                    <th class="px-3 py-2">Total %</th>
+                </tr>
+                </thead>
+                <tbody id="tsBody"></tbody>
+            </table>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="bg-white rounded-2xl p-4 shadow-sm">
+                <div class="text-sm font-semibold mb-2">Per Person (Total % this week)</div>
+                <canvas id="tsBar"></canvas>
+            </div>
+            <div class="bg-white rounded-2xl p-4 shadow-sm">
+                <div class="text-sm font-semibold mb-2">Project Allocation (this week)</div>
+                <canvas id="tsDonut"></canvas>
+            </div>
+            <div class="bg-white rounded-2xl p-4 shadow-sm">
+                <div class="text-sm font-semibold mb-2">Daily Avg Utilization (team)</div>
+                <canvas id="tsLine"></canvas>
+            </div>
+            </div>
+        </section>
+
+        <!-- LEAVE -->
+        <section id="leave" class="space-y-6 hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-6">
+            <div class="bg-white rounded-2xl p-4 shadow-sm">
+                <h3 class="font-semibold mb-3">Apply Leave</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <input class="px-3 py-2 rounded-xl border border-slate-200" placeholder="Employee Name">
+                <select class="px-3 py-2 rounded-xl border border-slate-200">
+                    <option>Casual Leave</option><option>Sick Leave</option><option>Earned Leave</option>
+                </select>
+                <input type="date" class="px-3 py-2 rounded-xl border border-slate-200">
+                <input type="date" class="px-3 py-2 rounded-xl border border-slate-200">
+                <textarea rows="3" class="md:col-span-2 px-3 py-2 rounded-xl border border-slate-200" placeholder="Reason"></textarea>
+                <button class="md:col-span-2 px-4 py-2 rounded-xl bg-slate-900 text-white">Submit</button>
+                </div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 shadow-sm overflow-x-auto">
+                <h3 class="font-semibold mb-3">Pending/Recent Requests</h3>
+                <table class="w-full text-sm">
+                <thead class="bg-slate-100">
+                    <tr>
+                    <th class="text-left px-3 py-2">Employee</th>
+                    <th class="text-left px-3 py-2">Type</th>
+                    <th class="text-left px-3 py-2">From</th>
+                    <th class="text-left px-3 py-2">To</th>
+                    <th class="text-left px-3 py-2">Status</th>
+                    </tr>
+                </thead>
+                <tbody id="leaveBody"></tbody>
+                </table>
+            </div>
+            </div>
+        </section>
+
+        <!-- PAYROLL -->
+        <section id="payroll" class="space-y-6 hidden">
+            <div class="flex items-center justify-between">
+            <h2 class="text-xl font-bold">Payroll</h2>
+            <div class="flex gap-2">
+                <select class="px-3 py-2 rounded-xl border border-slate-200">
+                <option>August 2025</option><option>July 2025</option><option>June 2025</option>
+                </select>
+                <button class="px-4 py-2 rounded-xl bg-slate-900 text-white">Process</button>
+            </div>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="bg-white rounded-2xl p-4 shadow-sm">
+                <div class="text-sm text-slate-500">Net Payroll</div>
+                <div class="text-2xl font-extrabold mt-1">₹ 58,40,000</div>
+                <div class="text-xs text-emerald-600 mt-1">in line with forecast</div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 shadow-sm">
+                <div class="text-sm text-slate-500">Bonuses</div>
+                <div class="text-2xl font-extrabold mt-1">₹ 4,20,000</div>
+                <div class="text-xs text-amber-600 mt-1">quarterly payout</div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 shadow-sm">
+                <div class="text-sm text-slate-500">Deductions</div>
+                <div class="text-2xl font-extrabold mt-1">₹ 2,80,000</div>
+                <div class="text-xs text-slate-500 mt-1">PF/ESI/TDS</div>
+            </div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 shadow-sm overflow-x-auto">
+            <h3 class="font-semibold mb-3">Payslips (Sample)</h3>
+            <table class="w-full text-sm">
+                <thead class="bg-slate-100">
+                <tr><th class="text-left px-3 py-2">Employee</th><th class="text-left px-3 py-2">CTC</th><th class="text-left px-3 py-2">Net</th><th class="text-left px-3 py-2">Status</th><th class="px-3 py-2">Action</th></tr>
+                </thead>
+                <tbody id="payBody"></tbody>
+            </table>
+            </div>
+        </section>
+
+        <!-- PROJECTS -->
+        <section id="projects" class="space-y-6 hidden">
+            <div class="flex items-center justify-between">
+            <h2 class="text-xl font-bold">Projects & Allocation</h2>
+            <button class="px-4 py-2 rounded-xl bg-slate-900 text-white">+ New Project</button>
+            </div>
+            <div id="projGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6"></div>
+        </section>
+
+        <!-- REPORTS -->
+        <section id="reports" class="space-y-6 hidden">
+            <h2 class="text-xl font-bold">HR Analytics</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="bg-white rounded-2xl p-4 shadow-sm">
+                <div class="text-sm font-semibold mb-2">Department Strength</div>
+                <canvas id="repDept"></canvas>
+            </div>
+            <div class="bg-white rounded-2xl p-4 shadow-sm">
+                <div class="text-sm font-semibold mb-2">Utilization by Department</div>
+                <canvas id="repUtilDept"></canvas>
+            </div>
+            <div class="bg-white rounded-2xl p-4 shadow-sm">
+                <div class="text-sm font-semibold mb-2">Attrition – 12 months</div>
+                <canvas id="repAttrition"></canvas>
+            </div>
+            </div>
+        </section>
+
+        <!-- SETTINGS -->
+        <section id="settings" class="space-y-6 hidden">
+            <h2 class="text-xl font-bold">Settings</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="bg-white rounded-2xl p-4 shadow-sm">
+                <h3 class="font-semibold mb-2">Company Profile</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <input class="px-3 py-2 rounded-xl border border-slate-200" placeholder="Company Name" value="Example Technologies Pvt. Ltd.">
+                <input class="px-3 py-2 rounded-xl border border-slate-200" placeholder="Domain" value="example.com">
+                <input class="px-3 py-2 rounded-xl border border-slate-200" placeholder="HR Email" value="hr@example.com">
+                <input class="px-3 py-2 rounded-xl border border-slate-200" placeholder="Support Email" value="support@example.com">
+                <textarea rows="3" class="md:col-span-2 px-3 py-2 rounded-xl border border-slate-200" placeholder="Address">Bengaluru, Karnataka, India</textarea>
+                <button class="md:col-span-2 px-4 py-2 rounded-xl bg-slate-900 text-white">Save</button>
+                </div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 shadow-sm">
+                <h3 class="font-semibold mb-2">Roles & Permissions</h3>
+                <div class="space-y-3">
+                <div class="flex items-center justify-between border rounded-xl p-3">
+                    <div>
+                    <div class="font-semibold">HR Admin</div>
+                    <div class="text-xs text-slate-500">Full access</div>
+                    </div>
+                    <label class="inline-flex items-center cursor-pointer">
+                    <input type="checkbox" checked class="sr-only peer">
+                    <div class="w-10 h-5 bg-slate-200 rounded-full peer-checked:bg-slate-900 relative">
+                        <div class="absolute w-4 h-4 left-1 top-0.5 bg-white rounded-full transition peer-checked:translate-x-5"></div>
+                    </div>
+                    </label>
+                </div>
+                <div class="flex items-center justify-between border rounded-xl p-3">
+                    <div>
+                    <div class="font-semibold">Manager</div>
+                    <div class="text-xs text-slate-500">Approve leaves, view team</div>
+                    </div>
+                    <label class="inline-flex items-center cursor-pointer">
+                    <input type="checkbox" checked class="sr-only peer">
+                    <div class="w-10 h-5 bg-slate-200 rounded-full peer-checked:bg-slate-900 relative">
+                        <div class="absolute w-4 h-4 left-1 top-0.5 bg-white rounded-full transition peer-checked:translate-x-5"></div>
+                    </div>
+                    </label>
+                </div>
+                <div class="flex items-center justify-between border rounded-xl p-3">
+                    <div>
+                    <div class="font-semibold">Employee</div>
+                    <div class="text-xs text-slate-500">Self-service</div>
+                    </div>
+                    <label class="inline-flex items-center cursor-pointer">
+                    <input type="checkbox" checked class="sr-only peer">
+                    <div class="w-10 h-5 bg-slate-200 rounded-full peer-checked:bg-slate-900 relative">
+                        <div class="absolute w-4 h-4 left-1 top-0.5 bg-white rounded-full transition peer-checked:translate-x-5"></div>
+                    </div>
+                    </label>
+                </div>
+                </div>
+            </div>
+            </div>
+        </section>
+        </main>
+    </div>
+
+    <!-- DATA + RENDER SCRIPTS -->
+    <script>
+        // ===== Dummy Data =====
+        const EMPLOYEES = [
+        {id:1, name:"Ajay Kumar", role:"Senior Developer", dept:"Engineering", email:"ajay@company.com", status:"Active"},
+        {id:2, name:"Neha Verma", role:"UI/UX Designer", dept:"Design", email:"neha@company.com", status:"Active"},
+        {id:3, name:"Ravi Sharma", role:"QA Engineer", dept:"Quality", email:"ravi@company.com", status:"Active"},
+        {id:4, name:"Priya Singh", role:"Project Manager", dept:"PMO", email:"priya@company.com", status:"Active"},
+        {id:5, name:"Amit Patel", role:"DevOps Engineer", dept:"Engineering", email:"amit@company.com", status:"Active"},
+        {id:6, name:"Simran Kaur", role:"Data Analyst", dept:"Analytics", email:"simran@company.com", status:"Active"},
+        {id:7, name:"Karan Gupta", role:"Backend Developer", dept:"Engineering", email:"karan@company.com", status:"Active"},
+        {id:8, name:"Divya Rani", role:"HR Generalist", dept:"HR", email:"divya@company.com", status:"Active"},
+        {id:9, name:"Rahul Mehta", role:"Accountant", dept:"Finance", email:"rahul@company.com", status:"Active"},
+        {id:10, name:"Meera Iyer", role:"Business Analyst", dept:"PMO", email:"meera@company.com", status:"Active"}
+        ];
+
+        const PROJECTS = [
+        {code:"ERP", name:"ERP System", manager:"Priya Singh", budget:120, members:[1,5,7]},
+        {code:"CRM", name:"CRM Portal", manager:"Priya Singh", budget:80, members:[1,3,7,10]},
+        {code:"APP", name:"Mobile App", manager:"Priya Singh", budget:110, members:[2,5,6]},
+        {code:"ANA", name:"Analytics Dashboard", manager:"Simran Kaur", budget:60, members:[6,10]}
+        ];
+
+        // Timesheet: each person can have allocations to multiple projects per weekday (Mon–Fri) in %.
+        // Sum per day may be <= 100; color rules: <30 red, 30–50 yellow, >50 green (cell level).
+        const WEEKDAYS = ["Mon","Tue","Wed","Thu","Fri"];
+        const WEEKS = ["Week 1","Week 2","Week 3","Week 4"];
+        function rand(min,max){return Math.floor(Math.random()*(max-min+1))+min}
+
+        // Build random weekly utilization: {personId, week, projectCode, daily:{Mon:%,...}}
+        const TIMESHEET = [];
+        EMPLOYEES.forEach(e=>{
+        // pick 1–3 projects per employee
+        const projPick = [...PROJECTS].sort(()=>Math.random()-0.5).slice(0, rand(1,3));
+        WEEKS.forEach(week=>{
+            projPick.forEach(p=>{
+            const daily={}; WEEKDAYS.forEach(d=> daily[d]=rand(10,90));
+            TIMESHEET.push({personId:e.id, week, project:p.code, daily});
+            });
+        });
+        });
+
+        // Leave data
+        const LEAVES = [
+        {emp:"Ajay Kumar", type:"Casual Leave", from:"2025-08-12", to:"2025-08-12", status:"Pending"},
+        {emp:"Neha Verma", type:"Sick Leave", from:"2025-08-02", to:"2025-08-03", status:"Approved"},
+        {emp:"Ravi Sharma", type:"Earned Leave", from:"2025-08-20", to:"2025-08-21", status:"Rejected"},
+        {emp:"Divya Rani", type:"Casual Leave", from:"2025-08-26", to:"2025-08-27", status:"Pending"},
+        ];
+
+        // Payroll sample
+        const PAYROLL = [
+        {emp:"Ajay Kumar", ctc:"₹ 18,00,000", net:"₹ 1,10,000", status:"Processed"},
+        {emp:"Neha Verma", ctc:"₹ 12,00,000", net:"₹ 78,000", status:"Processed"},
+        {emp:"Ravi Sharma", ctc:"₹ 10,50,000", net:"₹ 70,000", status:"Hold"},
+        {emp:"Priya Singh", ctc:"₹ 22,00,000", net:"₹ 1,45,000", status:"Processed"},
+        {emp:"Amit Patel", ctc:"₹ 16,00,000", net:"₹ 1,02,000", status:"Processed"}
+        ];
+
+        // ===== Helpers =====
+        const $ = sel => document.querySelector(sel);
+        const $$ = sel => document.querySelectorAll(sel);
+        function utilClass(val){ return val < 30 ? "util-low" : (val < 50 ? "util-mid" : "util-high"); }
+        function fmtDate(d){ return new Date(d).toLocaleDateString("en-IN",{year:"numeric",month:"short",day:"2-digit"}); }
+
+        // ===== Sidebar Navigation =====
+        const sections = ["dashboard","employees","attendance","timesheet","leave","payroll","projects","reports","settings"];
+        $$("#sidebarNav button").forEach(btn=>{
+        btn.addEventListener("click", ()=>{
+            const target = btn.dataset.target;
+            sections.forEach(s => $("#"+s).classList.toggle("hidden", s!==target));
+            $$("#sidebarNav button").forEach(b=> b.classList.remove("nav-active"));
+            btn.classList.add("nav-active");
+            // Render charts that depend on visibility
+            if(target==="dashboard") renderDashboardCharts();
+            if(target==="timesheet") renderTimesheetCharts();
+            if(target==="reports") renderReportCharts();
+        });
+        });
+
+        // ===== Global Search (demo: filters Employees table) =====
+        $("#globalSearch").addEventListener("input", (e)=>{
+        const q = e.target.value.toLowerCase();
+        $$("#empBody tr").forEach(tr=> {
+            tr.classList.toggle("hidden", !tr.textContent.toLowerCase().includes(q));
+        });
+        });
+
+        // ===== Employees =====
+        function renderEmployees(){
+        const body = $("#empBody");
+        body.innerHTML = "";
+        EMPLOYEES.forEach(emp=>{
+            const row = document.createElement("tr");
+            row.innerHTML = `
+            <td class="px-3 py-2">
+                <div class="flex items-center gap-2">
+                <img class="w-8 h-8 rounded-full" src="https://ui-avatars.com/api/?name=${encodeURIComponent(emp.name)}&background=6366f1&color=fff" />
+                <div class="font-medium">${emp.name}</div>
+                </div>
+            </td>
+            <td class="px-3 py-2">${emp.role}</td>
+            <td class="px-3 py-2">${emp.dept}</td>
+            <td class="px-3 py-2">${emp.email}</td>
+            <td class="px-3 py-2"><span class="chip status-approved">${emp.status}</span></td>
+            <td class="px-3 py-2">
+                <button class="px-3 py-1 rounded-lg border hover:bg-slate-50" onclick="alert('Open profile for ${emp.name}')">View</button>
+            </td>`;
+            body.appendChild(row);
+        });
+        // Fill person filter in timesheet
+        const sel = $("#tsPerson"); sel.innerHTML = `<option value="all">All Employees</option>`;
+        EMPLOYEES.forEach(e=>{
+            const o=document.createElement("option"); o.value=e.id; o.textContent=e.name; sel.appendChild(o);
+        });
+        }
+
+        // ===== Attendance =====
+        function renderAttendance(){
+        const body = $("#attBody"); body.innerHTML="";
+        EMPLOYEES.slice(0,10).forEach(e=>{
+            const hrs = WEEKDAYS.map(()=> rand(6,9));
+            const tr=document.createElement("tr");
+            tr.innerHTML = `
+            <td class="text-left px-3 py-2">${e.name}</td>
+            ${hrs.map(h=>`<td class="px-3 py-2">${h}</td>`).join("")}
+            <td class="px-3 py-2 font-semibold">${hrs.reduce((a,b)=>a+b,0)}</td>`;
+            body.appendChild(tr);
+        });
+        }
+
+        // ===== Timesheet =====
+        function renderTimesheetTable(){
+        const week = $("#tsWeek").value;
+        const person = $("#tsPerson").value;
+        const body = $("#tsBody"); body.innerHTML = "";
+        // aggregate donut + bar data
+        const perPersonTotal = new Map(); // personId -> total%
+        const perProjectTotal = new Map(); // projectCode -> total%
+        const teamDaily = {Mon:0,Tue:0,Wed:0,Thu:0,Fri:0};
+        const teamDailyCount = {Mon:0,Tue:0,Wed:0,Thu:0,Fri:0};
+
+        const filtered = TIMESHEET.filter(r => r.week===week && (person==="all" || r.personId==person));
+        filtered.forEach(r=>{
+            const emp = EMPLOYEES.find(e=> e.id===r.personId);
+            const tr=document.createElement("tr");
+            const dayCells = WEEKDAYS.map(d=>{
+            const v=r.daily[d]; const cls=utilClass(v);
+            return `<td class="px-3 py-2"><span class="pill ${cls}">${v}%</span></td>`;
+            }).join("");
+            const total = Math.round(WEEKDAYS.reduce((a,d)=>a+r.daily[d],0)/WEEKDAYS.length);
+            tr.innerHTML = `
+            <td class="text-left px-3 py-2">${emp.name}</td>
+            <td class="text-left px-3 py-2">${r.project}</td>
+            ${dayCells}
+            <td class="px-3 py-2 font-semibold">${total}%</td>`;
+            body.appendChild(tr);
+
+            // accumulate
+            perPersonTotal.set(r.personId, (perPersonTotal.get(r.personId)||0) + total);
+            perProjectTotal.set(r.project, (perProjectTotal.get(r.project)||0) + total);
+            WEEKDAYS.forEach(d=>{
+            teamDaily[d]+= r.daily[d];
+            teamDailyCount[d] += 1;
+            });
+        });
+
+        // Update charts data caches
+        window._tsBarData = {
+            labels:[...perPersonTotal.keys()].map(id => EMPLOYEES.find(e=>e.id==id).name),
+            data:[...perPersonTotal.values()]
+        };
+        window._tsDonutData = {
+            labels:[...perProjectTotal.keys()],
+            data:[...perProjectTotal.values()]
+        };
+        window._tsLineData = {
+            labels: WEEKDAYS,
+            data: WEEKDAYS.map(d => teamDailyCount[d] ? Math.round(teamDaily[d]/teamDailyCount[d]) : 0)
+        };
+        }
+
+        // ===== Leave =====
+        function renderLeaves(){
+        const body=$("#leaveBody"); body.innerHTML="";
+        LEAVES.forEach(l=>{
+            const cls = l.status==="Approved" ? "status-approved" : (l.status==="Pending"?"status-pending":"status-rejected");
+            const tr=document.createElement("tr");
+            tr.innerHTML = `
+            <td class="text-left px-3 py-2">${l.emp}</td>
+            <td class="text-left px-3 py-2">${l.type}</td>
+            <td class="text-left px-3 py-2">${fmtDate(l.from)}</td>
+            <td class="text-left px-3 py-2">${fmtDate(l.to)}</td>
+            <td class="text-left px-3 py-2"><span class="chip ${cls}">${l.status}</span></td>`;
+            body.appendChild(tr);
+        });
+        }
+
+        // ===== Payroll =====
+        function renderPayroll(){
+        const body=$("#payBody"); body.innerHTML="";
+        PAYROLL.forEach(p=>{
+            const tr=document.createElement("tr");
+            tr.innerHTML = `
+            <td class="px-3 py-2">${p.emp}</td>
+            <td class="px-3 py-2">${p.ctc}</td>
+            <td class="px-3 py-2">${p.net}</td>
+            <td class="px-3 py-2">${p.status}</td>
+            <td class="px-3 py-2 text-center">
+                <button class="px-3 py-1 rounded-lg border hover:bg-slate-50">View Payslip</button>
+            </td>`;
+            body.appendChild(tr);
+        });
+        }
+
+        // ===== Projects =====
+        function renderProjects(){
+        const grid=$("#projGrid"); grid.innerHTML="";
+        PROJECTS.forEach(p=>{
+            const members = p.members.map(id => EMPLOYEES.find(e=>e.id===id).name);
+            const card=document.createElement("div");
+            card.className="bg-white rounded-2xl p-4 shadow-sm";
+            card.innerHTML = `
+            <div class="flex items-center justify-between">
+                <div>
+                <div class="text-sm text-slate-500">${p.code}</div>
+                <div class="text-lg font-semibold">${p.name}</div>
+                </div>
+                <div class="text-right">
+                <div class="text-xs text-slate-500">Budget (Lakhs)</div>
+                <div class="text-xl font-bold">${p.budget}</div>
+                </div>
+            </div>
+            <div class="mt-3 text-sm"><span class="text-slate-500">Manager:</span> ${p.manager}</div>
+            <div class="mt-2">
+                <div class="text-sm text-slate-500 mb-1">Team</div>
+                <div class="flex flex-wrap gap-2">
+                ${members.map(n=> `<span class="chip bg-slate-100">${n}</span>`).join("")}
+                </div>
+            </div>
+            <div class="mt-3 flex items-center gap-2">
+                <button class="px-3 py-2 rounded-xl border hover:bg-slate-50">View</button>
+                <button class="px-3 py-2 rounded-xl bg-slate-900 text-white">Allocate</button>
+            </div>`;
+            grid.appendChild(card);
+        });
+        }
+
+        // ===== Charts (Dashboard) =====
+        let chartUtilTrend, chartDept, chartLeave;
+        function renderDashboardCharts(){
+        // Destroy if exist (to avoid multiple instances)
+        chartUtilTrend?.destroy(); chartDept?.destroy(); chartLeave?.destroy();
+        const ctxA=$("#chartUtilTrend"), ctxB=$("#chartDept"), ctxC=$("#chartLeave");
+        chartUtilTrend = new Chart(ctxA, {
+            type:"line",
+            data:{ labels:["W1","W2","W3","W4"],
+            datasets:[{label:"Avg Utilization %", data:[68,72,75,73], tension:.35, fill:false, borderColor:"#0ea5e9"}]
+            },
+            options:{ scales:{ y:{beginAtZero:true,max:100}}}
+        });
+        chartDept = new Chart(ctxB, {
+            type:"bar",
+            data:{ labels:["Engineering","Design","PMO","Quality","Analytics","HR","Finance"],
+            datasets:[{label:"Headcount", data:[42,12,14,10,9,6,7], backgroundColor:"#6366f1"}]
+            },
+            options:{ scales:{ y:{beginAtZero:true}}}
+        });
+        chartLeave = new Chart(ctxC, {
+            type:"doughnut",
+            data:{ labels:["Sick","Casual","Earned","Comp Off"], datasets:[{data:[12,19,8,3], backgroundColor:["#f43f5e","#f59e0b","#22c55e","#3b82f6"]}]}
+        });
+        }
+
+        // ===== Charts (Timesheet) =====
+        let tsBar, tsDonut, tsLine;
+        function renderTimesheetCharts(){
+        // Build current caches if not present
+        if(!window._tsBarData) renderTimesheetTable();
+        tsBar?.destroy(); tsDonut?.destroy(); tsLine?.destroy();
+        tsBar = new Chart($("#tsBar"), {
+            type:"bar",
+            data:{ labels: window._tsBarData.labels,
+            datasets:[{ label:"Total %", data: window._tsBarData.data, backgroundColor:"#0ea5e9"}]},
+            options:{ scales:{ y:{beginAtZero:true,max:500}}}
+        });
+        tsDonut = new Chart($("#tsDonut"), {
+            type:"doughnut",
+            data:{ labels: window._tsDonutData.labels, datasets:[{ data: window._tsDonutData.data, backgroundColor:["#34d399","#60a5fa","#fbbf24","#f87171","#a78bfa"]}]}
+        });
+        tsLine = new Chart($("#tsLine"), {
+            type:"line",
+            data:{ labels: window._tsLineData.labels, datasets:[{label:"Avg %", data: window._tsLineData.data, borderColor:"#10b981", fill:false, tension:.35}]},
+            options:{ scales:{ y:{beginAtZero:true,max:100}}}
+        });
+        }
+
+        // ===== Charts (Reports) =====
+        let repDept, repUtilDept, repAttr;
+        function renderReportCharts(){
+        repDept?.destroy(); repUtilDept?.destroy(); repAttr?.destroy();
+        repDept = new Chart($("#repDept"), {
+            type:"bar",
+            data:{labels:["Eng","Design","PMO","Quality","Analytics","HR","Finance"], datasets:[{label:"Employees", data:[42,12,14,10,9,6,7], backgroundColor:"#334155"}]}
+        });
+        repUtilDept = new Chart($("#repUtilDept"), {
+            type:"radar",
+            data:{labels:["Eng","Design","PMO","Quality","Analytics","HR","Finance"], datasets:[
+            {label:"Avg Util %", data:[76,68,72,70,65,60,58], borderColor:"#6366f1", backgroundColor:"rgba(99,102,241,.2)"}]}
+        });
+        repAttr = new Chart($("#repAttrition"), {
+            type:"line",
+            data:{labels:["Sep","Oct","Nov","Dec","Jan","Feb","Mar","Apr","May","Jun","Jul","Aug"], datasets:[
+            {label:"Attrition %", data:[4,5,6,5,5,7,6,5,7,6,6,6], borderColor:"#ef4444", fill:false, tension:.3}]},
+            options:{ scales:{ y:{beginAtZero:true,max:12}}}
+        });
+        }
+
+        // ===== Event bindings =====
+        $("#tsWeek").addEventListener("change", ()=>{ renderTimesheetTable(); renderTimesheetCharts(); });
+        $("#tsPerson").addEventListener("change", ()=>{ renderTimesheetTable(); renderTimesheetCharts(); });
+
+        // Employees search (module-level)
+        $("#empSearch").addEventListener("input", (e)=>{
+        const q = e.target.value.toLowerCase();
+        $$("#empBody tr").forEach(tr=> tr.classList.toggle("hidden", !tr.textContent.toLowerCase().includes(q)));
+        });
+
+        // ===== Initial Render =====
+        renderEmployees();
+        renderAttendance();
+        renderLeaves();
+        renderPayroll();
+        renderProjects();
+        renderTimesheetTable();
+        renderDashboardCharts();
+        renderTimesheetCharts();
+        renderReportCharts();
+    </script>
+    </body>
+    </html>
